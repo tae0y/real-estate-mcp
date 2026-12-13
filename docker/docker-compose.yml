@@ -18,7 +18,10 @@ services:
       retries: 3
 
   cloudflared:
-    image: cloudflare/cloudflared:latest
+    # Pinned to an explicit release: `docker compose up` does not re-pull `:latest`,
+    # and the container runs with `--no-autoupdate`.
+    # Dependabot (docker ecosystem, /docker) opens PRs for new cloudflared releases.
+    image: cloudflare/cloudflared:2026.12.0
     command: tunnel --no-autoupdate run
     environment:
       - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}

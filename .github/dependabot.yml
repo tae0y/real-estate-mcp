@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Keep the cloudflared sidecar pinned in docker/docker-compose.yml up to date.
+  - package-ecosystem: "docker"
+    directory: "/docker"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "[MAINTENANCE]"

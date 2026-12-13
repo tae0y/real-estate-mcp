@@ -72,6 +72,23 @@ No port forwarding or TLS certificate management required.
 1. Open the Cloudflare Zero Trust dashboard → **Networks** → **Tunnels** — confirm the tunnel shows **Healthy**.
 1. Connect a client using the public URL ending in `/mcp` — see [setup-with-http.md](setup-with-http.md).
 
+### Update the cloudflared image
+
+`docker/docker-compose.yml` pins the tunnel sidecar to an explicit release tag (`cloudflare/cloudflared:2026.12.0`) instead of `:latest`. Compose does not re-pull `:latest` on `docker compose up`, and the container runs with `--no-autoupdate`, so a deployment left alone keeps whatever image it pulled first.
+
+Dependabot watches the `docker` ecosystem in `/docker` (`.github/dependabot.yml`) and opens a PR when Cloudflare publishes a new release. After merging it, move the server to the new image:
+
+```bash
+# Version the running container is actually on
+docker compose --env-file .env -f docker/docker-compose.yml --profile cloudflare exec cloudflared cloudflared --version
+
+# Pull the newly pinned image and recreate only the tunnel container
+docker compose --env-file .env -f docker/docker-compose.yml --profile cloudflare pull cloudflared
+docker compose --env-file .env -f docker/docker-compose.yml --profile cloudflare up -d cloudflared
+```
+
+Confirm the tunnel returns to **Healthy** in the Cloudflare Zero Trust dashboard and the MCP endpoint still answers.
+
 ### Remove
 
 1. Stop and remove the containers.

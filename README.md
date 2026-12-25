@@ -2,6 +2,14 @@
 
 [English](README.md) | [한국어](README-ko.md)
 
+> [!IMPORTANT]
+> **This project is moving to a hosted service with closed-source core logic (2026-12).**
+>
+> - The installable open-source version is frozen under [`archived/`](archived/) (MIT). It still works: run the commands in this README and in `docs/` from the `archived/` directory instead of the repository root (for example `archived/src/real_estate/mcp_server/server.py`, `archived/docker/docker-compose.yml`). It receives no new features.
+> - New tools and the server are being rebuilt in a private repository, starting with apartment sale transactions and adding the rest one at a time.
+> - This repository stays public for issue tracking, documentation, infrastructure (deployment) code, and the Claude plugin.
+> - When the hosted service is ready, this README will explain how to connect to it, and early users will be invited. Opening the source again will be reconsidered as the service grows.
+
 Connect Claude to Korea's MOLIT real estate API and simulate **buy now / buy later / invest only** scenarios based on your income, savings, and retirement goals.
 Provides 14+ tools for live transaction data and financial calculations — apartment, officetel, villa, single-house, and commercial.
 

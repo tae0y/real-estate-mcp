@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> **Repository role (2026-12):** this public repository now holds issue tracking, docs, infrastructure (deployment) code, and the Claude plugin. The installable server below is frozen under `archived/`; paths in this file such as `src/`, `tests/`, and `docker/` now live under `archived/`. Don't add features to `archived/`. Core business logic is developed in a separate private repository; never copy it here.
+
 ## Project Overview
 
 MCP server exposing Korea's MOLIT (국토교통부) real estate transaction API to Claude Desktop. The server wraps XML endpoints from `apis.data.go.kr` and `api.odcloud.kr`, providing tools for querying apartment, officetel, villa, single-house, commercial trade/rent data, and APT subscription info.

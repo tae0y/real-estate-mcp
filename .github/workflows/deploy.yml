@@ -1,0 +1,62 @@
+name: Deploy to home server
+
+# Runs on a self-hosted Windows runner that lives on the serving host.
+# Setup and security notes: docs/setup-auto-deploy.md
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-home-server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'tae0y/real-estate-mcp'
+    runs-on: [self-hosted, Windows, real-estate-deploy]
+    timeout-minutes: 20
+    env:
+      DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+      GIT_TERMINAL_PROMPT: '0'
+      COMPOSE_ARGS: --env-file .env -f docker/docker-compose.yml --profile cloudflare
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Check deploy directory
+        run: |
+          if (-not $env:DEPLOY_DIR) { throw 'Repository variable DEPLOY_DIR is not set.' }
+          if (-not (Test-Path -LiteralPath (Join-Path $env:DEPLOY_DIR '.env'))) {
+            throw "No .env in $env:DEPLOY_DIR."
+          }
+          $branch = git -C $env:DEPLOY_DIR symbolic-ref --short HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Deploy directory is not a git checkout on a branch.' }
+          if ($branch -ne 'main') { throw "Deploy directory is on '$branch', expected 'main'." }
+
+      - name: Fetch main
+        run: git -C $env:DEPLOY_DIR fetch --no-tags https://github.com/${{ github.repository }}.git main:refs/remotes/origin/main
+
+      - name: Fast-forward deploy directory
+        run: git -C $env:DEPLOY_DIR merge --ff-only origin/main
+
+      - name: Rebuild and restart containers
+        working-directory: ${{ vars.DEPLOY_DIR }}
+        run: |
+          $composeArgs = $env:COMPOSE_ARGS -split ' '
+          docker compose @composeArgs up -d --build --wait --wait-timeout 180
+          if ($LASTEXITCODE -ne 0) { throw "docker compose up failed ($LASTEXITCODE)." }
+
+      - name: Show container status
+        if: always()
+        working-directory: ${{ vars.DEPLOY_DIR }}
+        run: |
+          $composeArgs = $env:COMPOSE_ARGS -split ' '
+          docker compose @composeArgs ps
+          git -C $env:DEPLOY_DIR log -1 --oneline

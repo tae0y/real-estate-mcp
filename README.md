@@ -91,6 +91,7 @@ For other clients, transport options, or per-service API key configuration, see 
 | [docs/setup-with-stdio.md](docs/setup-with-stdio.md) | stdio / local HTTP | Claude Desktop, Claude CLI, Codex CLI |
 | [docs/setup-with-http.md](docs/setup-with-http.md) | HTTP (remote) | Claude (web), Claude CLI, Codex CLI |
 | [docs/setup-reverse-proxy.md](docs/setup-reverse-proxy.md) | — | Server-side proxy setup (Cloudflare Tunnel) |
+| [docs/setup-auto-deploy.md](docs/setup-auto-deploy.md) | — | Server-side automatic deployment (GitHub Actions) |
 
 ## Contributors
 

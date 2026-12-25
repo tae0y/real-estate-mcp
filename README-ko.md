@@ -90,6 +90,7 @@
 | [docs/setup-with-stdio.md](docs/setup-with-stdio.md) | stdio / 로컬 HTTP | Claude Desktop, Claude CLI, Codex CLI |
 | [docs/setup-with-http.md](docs/setup-with-http.md) | HTTP (원격) | Claude (웹), Claude CLI, Codex CLI |
 | [docs/setup-reverse-proxy.md](docs/setup-reverse-proxy.md) | — | 서버 사이드 프록시 설정 (Cloudflare Tunnel) |
+| [docs/setup-auto-deploy.md](docs/setup-auto-deploy.md) | — | 서버 사이드 자동 배포 (GitHub Actions) |
 
 ## Contributors
 
